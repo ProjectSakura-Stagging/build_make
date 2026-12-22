@@ -238,6 +238,9 @@ function _wrap_build()
         printf "(%d seconds)" $secs
     fi
     echo " ####"
+    if [ $ret -eq 0 ] && [ -f "${ANDROID_BUILD_TOP:-.}/vendor/lineage/build/tools/banner.sh" ]; then
+        bash "${ANDROID_BUILD_TOP:-.}/vendor/lineage/build/tools/banner.sh"
+    fi
     # Because SOONG_PARTIAL_COMPILE and SOONG_USE_PARTIAL_COMPILE are set via
     # ANDROID_BUILD_ENVIRONMENT, we only have access to values explicitly set by the user.
     if [[ ${TARGET_BUILD_VARIANT} = eng ]] && [[ $SOONG_USE_PARTIAL_COMPILE == false ]]; then
